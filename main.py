@@ -1,0 +1,22 @@
+import pygame
+import constants as c
+from logger import log_state
+
+def main():
+    pygame.init()
+    screen = pygame.display.set_mode((c.SCREEN_WIDTH, c.SCREEN_HEIGHT))
+    print("Starting Asteroids with pygame version: 2.6.1")
+    print(f"Screen width: {c.SCREEN_WIDTH}") 
+    print(f"Screen height: {c.SCREEN_HEIGHT}") 
+
+    while True:
+        log_state()
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                return
+            pass
+        screen.fill("black")
+        pygame.display.flip()
+
+if __name__ == "__main__":
+    main()
